@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Felipe Motos | Especialista em Seminovas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    
+    <style>
+        :root { --preto-ws: #121212; --vermelho-ws: #ED1C24; }
+        .bg-preto-ws { background-color: var(--preto-ws); }
+        .btn-ws { background-color: var(--vermelho-ws); transition: 0.3s; }
+        .btn-ws:hover { background-color: #c41219; transform: scale(1.05); }
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://i.postimg.cc/fyr4TpnP/mt032.jpg');
+            background-size: cover; background-position: center;
+        }
+        html { scroll-behavior: smooth; }
+        .swiper-pagination-bullet { background: #555 !important; }
+        .swiper-pagination-bullet-active { background: var(--vermelho-ws) !important; }
+        .customer-card img { filter: grayscale(10%); transition: 0.5s; }
+        .customer-card:hover img { filter: grayscale(0%); }
+    </style>
+</head>
+<body class="bg-black font-sans text-gray-200">
+
+    <nav class="bg-black/60 backdrop-blur-md shadow-2xl sticky top-0 z-50 border-b border-white/20">
+        <div class="container mx-auto px-4 py-2 flex justify-between items-center">
+            <div class="flex items-center">
+                <img src="https://i.postimg.cc/BbW6S4R6/image-removebg-preview.png" alt="Logo Felipe Motos" class="w-40 h-auto object-contain brightness-110">
+            </div>
+            <div class="hidden md:flex space-x-8 font-bold uppercase text-[10px] tracking-[0.2em] text-white/80">
+                <a href="#comprar" class="hover:text-[#ED1C24] transition">Comprar</a>
+                <a href="#clientes" class="hover:text-[#ED1C24] transition">Clientes</a>
+                <a href="#vender" class="hover:text-[#ED1C24] transition">Vender</a>
+                <a href="#sobre" class="hover:text-[#ED1C24] transition">Sobre Nós</a>
+                <a href="#contato" class="hover:text-[#ED1C24] transition">Contato</a>
+            </div>
+            <a href="https://wa.me/554899083126" class="bg-green-500/90 text-white px-5 py-2 rounded-full font-bold text-[10px] uppercase flex items-center shadow-lg hover:bg-green-600 transition">
+                <i class="fa-brands fa-whatsapp mr-2 text-base"></i> WhatsApp
+            </a>
+        </div>
+    </nav>
+
+    <header class="hero-bg h-[65vh] flex items-center text-white">
+        <div class="container mx-auto px-4">
+            <h1 class="text-6xl md:text-8xl font-black italic uppercase leading-none mb-4">Acelere sua <br><span class="text-[#ED1C24]">liberdade</span>.</h1>
+            <p class="text-xl max-w-lg mb-8 opacity-90 font-light">As melhores motos seminovas de Joinville com garantia e procedência.</p>
+            <a href="#comprar" class="btn-ws text-white px-12 py-5 rounded-xl font-black uppercase shadow-2xl text-lg">Ver Estoque</a>
+        </div>
+    </header>
+
+    <section id="comprar" class="py-24 bg-[#0f0f0f]">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                <div>
+                    <h2 class="text-5xl font-black uppercase italic border-l-8 border-vermelho-ws pl-4 text-white">Estoque</h2>
+                    <p class="text-gray-400 mt-2 text-lg">Máquinas exclusivas selecionadas em Joinville</p>
+                </div>
+                <div class="flex flex-wrap gap-2" id="filter-container">
+                    <button onclick="filterSelection('all')" class="filter-btn active bg-preto-ws text-white px-8 py-3 rounded-lg font-bold text-sm shadow-md border border-gray-800">Todas</button>
+                    <button onclick="filterSelection('esportiva')" class="filter-btn bg-[#1a1a1a] text-gray-300 px-8 py-3 rounded-lg font-bold text-sm hover:bg-vermelho-ws hover:text-white transition shadow-sm">Esportivas</button>
+                    <button onclick="filterSelection('naked')" class="filter-btn bg-[#1a1a1a] text-gray-300 px-8 py-3 rounded-lg font-bold text-sm hover:bg-vermelho-ws hover:text-white transition shadow-sm">Naked</button>
+                    <button onclick="filterSelection('trail')" class="filter-btn bg-[#1a1a1a] text-gray-300 px-8 py-3 rounded-lg font-bold text-sm hover:bg-vermelho-ws hover:text-white transition shadow-sm">Trail</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                <div class="moto-card all naked bg-[#1a1a1a] rounded-3xl overflow-hidden shadow-lg transition-all hover:-translate-y-3 hover:shadow-[0_20px_50px_rgba(237,28,36,0.1)]">
+                    <img src="https://i.postimg.cc/cJ9h552w/Captura-de-tela-2026-04-28-161421.jpg" onclick="openModal('Yamaha MT-09', '2023', '3.500 KM', 'R$ 58.900', this.src, 'A Master of Torque. Moto impecável, com controle de tração e quickshifter.')" class="w-full h-64 object-cover cursor-pointer hover:opacity-80 transition">
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-white">Yamaha / MT-09 ABS</h3>
+                        <p class="text-sm text-gray-500 font-bold uppercase mt-1">2023 • 3.500 KM</p>
+                        <div class="mt-8 flex justify-between items-center border-t border-gray-800 pt-6">
+                            <span class="text-3xl font-black text-white italic">R$ 58.900</span>
+                            <button class="text-green-500 text-3xl hover:scale-125 transition"><i class="fa-brands fa-whatsapp"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="moto-card all trail bg-[#1a1a1a] rounded-3xl overflow-hidden shadow-lg transition-all hover:-translate-y-3 hover:shadow-[0_20px_50px_rgba(237,28,36,0.1)]">
+                    <img src="https://i.postimg.cc/MGKt58P9/Captura-de-tela-2026-04-28-161444.jpg" onclick="openModal('Tiger 900 Rally Pro', '2022', '15.000 KM', 'R$ 69.900', this.src, 'A topo de linha da categoria. Pronta para qualquer aventura.')" class="w-full h-64 object-cover cursor-pointer hover:opacity-80 transition">
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-white">Triumph / Tiger 900</h3>
+                        <p class="text-sm text-gray-500 font-bold uppercase mt-1">2022 • 15.000 KM</p>
+                        <div class="mt-8 flex justify-between items-center border-t border-gray-800 pt-6">
+                            <span class="text-3xl font-black text-white italic">R$ 69.900</span>
+                            <button class="text-green-500 text-3xl hover:scale-125 transition"><i class="fa-brands fa-whatsapp"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="moto-card all naked bg-[#1a1a1a] rounded-3xl overflow-hidden shadow-lg transition-all hover:-translate-y-3 hover:shadow-[0_20px_50px_rgba(237,28,36,0.1)]">
+                    <img src="https://i.postimg.cc/tgCDkHSr/Captura-de-tela-2026-04-28-161510.jpg" onclick="openModal('Honda CB 1000R', '2023', '2.100 KM', 'R$ 74.900', this.src, 'Estilo Neo Sports Cafe com acabamento premium e monobraço traseiro.')" class="w-full h-64 object-cover cursor-pointer hover:opacity-80 transition">
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-white">Honda / CB 1000R</h3>
+                        <p class="text-sm text-gray-500 font-bold uppercase mt-1">2023 • 2.100 KM</p>
+                        <div class="mt-8 flex justify-between items-center border-t border-gray-800 pt-6">
+                            <span class="text-3xl font-black text-white italic">R$ 74.900</span>
+                            <button class="text-green-500 text-3xl hover:scale-125 transition"><i class="fa-brands fa-whatsapp"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="moto-card all naked bg-[#1a1a1a] rounded-3xl overflow-hidden shadow-lg transition-all hover:-translate-y-3 hover:shadow-[0_20px_50px_rgba(237,28,36,0.1)]">
+                    <img src="https://i.postimg.cc/tgCDkHS2/Captura-de-tela-2026-04-28-161533.jpg" onclick="openModal('Suzuki GSX-S 750', '2021', '10.500 KM', 'R$ 48.500', this.src, 'O ronco lendário dos 4 cilindros Suzuki. Impecável.')" class="w-full h-64 object-cover cursor-pointer hover:opacity-80 transition">
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-white">Suzuki / GSX-S 750</h3>
+                        <p class="text-sm text-gray-500 font-bold uppercase mt-1">2021 • 10.500 KM</p>
+                        <div class="mt-8 flex justify-between items-center border-t border-gray-800 pt-6">
+                            <span class="text-3xl font-black text-white italic">R$ 48.500</span>
+                            <button class="text-green-500 text-3xl hover:scale-125 transition"><i class="fa-brands fa-whatsapp"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="moto-card all trail bg-[#1a1a1a] rounded-3xl overflow-hidden shadow-lg transition-all hover:-translate-y-3 hover:shadow-[0_20px_50px_rgba(237,28,36,0.1)]">
+                    <img src="https://i.postimg.cc/KYqfssw7/Captura-de-tela-2026-04-28-161553.jpg" onclick="openModal('Kawasaki Versys 650', '2022', '8.000 KM', 'R$ 46.900', this.src, 'Conforto e versatilidade para viagens e uso diário.')" class="w-full h-64 object-cover cursor-pointer hover:opacity-80 transition">
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-white">Kawasaki / Versys 650</h3>
+                        <p class="text-sm text-gray-500 font-bold uppercase mt-1">2022 • 8.000 KM</p>
+                        <div class="mt-8 flex justify-between items-center border-t border-gray-800 pt-6">
+                            <span class="text-3xl font-black text-white italic">R$ 46.900</span>
+                            <button class="text-green-500 text-3xl hover:scale-125 transition"><i class="fa-brands fa-whatsapp"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="moto-card all trail bg-[#1a1a1a] rounded-3xl overflow-hidden shadow-lg transition-all hover:-translate-y-3 hover:shadow-[0_20px_50px_rgba(237,28,36,0.1)]">
+                    <img src="https://i.postimg.cc/6Qjc11gL/Captura-de-tela-2026-04-28-161610.jpg" onclick="openModal('BMW F 850 GS', '2023', '4.000 KM', 'R$ 72.900', this.src, 'Versão Adventure com tanque expandido e painel TFT.')" class="w-full h-64 object-cover cursor-pointer hover:opacity-80 transition">
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-white">BMW / F 850 GS Adv</h3>
+                        <p class="text-sm text-gray-500 font-bold uppercase mt-1">2023 • 4.000 KM</p>
+                        <div class="mt-8 flex justify-between items-center border-t border-gray-800 pt-6">
+                            <span class="text-3xl font-black text-white italic">R$ 72.900</span>
+                            <button class="text-green-500 text-3xl hover:scale-125 transition"><i class="fa-brands fa-whatsapp"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="moto-card all esportiva bg-[#1a1a1a] rounded-3xl overflow-hidden shadow-lg transition-all hover:-translate-y-3 hover:shadow-[0_20px_50px_rgba(237,28,36,0.1)]">
+                    <img src="https://i.postimg.cc/Qtz86hjn/495458471-18113669140482908-7577785659096353043-n.jpg" onclick="openModal('BMW S1000RR M Package', '2024', '0 KM', 'R$ 128.900', this.src, 'A máquina definitiva. Rodas de carbono e eletrônica de ponta.')" class="w-full h-64 object-cover cursor-pointer hover:opacity-80 transition">
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-white">BMW / S1000RR M</h3>
+                        <p class="text-sm text-gray-500 font-bold uppercase mt-1">2024 • 0 KM</p>
+                        <div class="mt-8 flex justify-between items-center border-t border-gray-800 pt-6">
+                            <span class="text-3xl font-black text-white italic">R$ 128.900</span>
+                            <button class="text-green-500 text-3xl hover:scale-125 transition"><i class="fa-brands fa-whatsapp"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="clientes" class="py-24 bg-black overflow-hidden">
+        <div class="container mx-auto px-4 mb-12">
+            <h2 class="text-5xl font-black uppercase italic border-l-8 border-vermelho-ws pl-4 text-white">Nossos Clientes</h2>
+            <p class="text-gray-400 mt-2 text-lg italic">Sonhos realizados e quilômetros de felicidade.</p>
+        </div>
+        
+        <div class="swiper clientSwiper container mx-auto px-4">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <div class="customer-card bg-[#111] p-4 rounded-[2.5rem] border border-gray-900">
+                        <img src="https://i.postimg.cc/vZWHzJ1J/501821510-18115626337482908-8772244734210799182-n.jpg" class="w-full h-80 object-cover rounded-[2rem] mb-6">
+                        <div class="px-2 pb-4 text-center">
+                            <div class="flex justify-center text-yellow-500 mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <p class="text-white font-bold italic uppercase text-xs">"Atendimento impecável e transparência total!"</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="customer-card bg-[#111] p-4 rounded-[2.5rem] border border-gray-900">
+                        <img src="https://i.postimg.cc/kgxXc06r/509170911-18117604648482908-2760102260756915925-n.jpg" class="w-full h-80 object-cover rounded-[2rem] mb-6">
+                        <div class="px-2 pb-4 text-center">
+                            <div class="flex justify-center text-yellow-500 mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <p class="text-white font-bold italic uppercase text-xs">"Confiança total. Minha segunda moto aqui."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide"><img src="https://i.postimg.cc/ht9Prkzq/510410349-18118329256482908-7828656365924811789-n.jpg" class="w-full h-[450px] object-cover rounded-[2.5rem]"></div>
+                <div class="swiper-slide"><img src="https://i.postimg.cc/y8FYPMg4/515580336-18119198287482908-6165294945047956084-n.jpg" class="w-full h-[450px] object-cover rounded-[2.5rem]"></div>
+                <div class="swiper-slide"><img src="https://i.postimg.cc/HkQs2qcn/517668982-18120028105482908-3587754059693510520-n.jpg" class="w-full h-[450px] object-cover rounded-[2.5rem]"></div>
+                <div class="swiper-slide"><img src="https://i.postimg.cc/jSzdXpwL/640907853-18144279025482908-1230822602592791958-n.jpg" class="w-full h-[450px] object-cover rounded-[2.5rem]"></div>
+                <div class="swiper-slide"><img src="https://i.postimg.cc/6pd50k27/648685767-18144448531482908-9116251367595987611-n.jpg" class="w-full h-[450px] object-cover rounded-[2.5rem]"></div>
+                <div class="swiper-slide"><img src="https://i.postimg.cc/g2vkDCXL/649821239-18145212295482908-2589494237459967844-n.jpg" class="w-full h-[450px] object-cover rounded-[2.5rem]"></div>
+                <div class="swiper-slide"><img src="https://i.postimg.cc/TPf2Htgy/650053748-18145022989482908-5872658359968345038-n.jpg" class="w-full h-[450px] object-cover rounded-[2.5rem]"></div>
+                <div class="swiper-slide"><img src="https://i.postimg.cc/MGqZr9VR/650709126-18145212538482908-463188599952717994-n.jpg" class="w-full h-[450px] object-cover rounded-[2.5rem]"></div>
+                <div class="swiper-slide"><img src="https://i.postimg.cc/jjtqkMPP/662761790-18148674022482908-6895292434136152404-n.jpg" class="w-full h-[450px] object-cover rounded-[2.5rem]"></div>
+            </div>
+            <div class="swiper-pagination !static mt-10"></div>
+        </div>
+    </section>
+
+    <section id="vender" class="py-24 bg-[#0f0f0f]">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center gap-16">
+            <div class="md:w-1/2">
+                <h2 class="text-6xl font-black uppercase italic leading-tight mb-6 text-white">Venda sua moto <span class="text-vermelho-ws">agora</span></h2>
+                <p class="text-gray-400 text-xl mb-8 leading-relaxed">Pagamos à vista ou avaliamos como crédito na troca. Pagamento imediato via PIX.</p>
+                <a href="https://wa.me/5548999083126" class="btn-ws text-white px-12 py-5 rounded-2xl font-black uppercase shadow-xl inline-block text-lg">Avaliar minha Moto</a>
+            </div>
+            <div class="md:w-1/2 rounded-[3rem] overflow-hidden border-8 border-[#111]">
+                <img src="https://i.postimg.cc/WpSyMhYM/Captura-de-tela-2026-04-28-144803.jpg" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-500">
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="py-24 bg-black text-center border-t border-gray-900">
+        <div class="container mx-auto px-4 max-w-3xl">
+            <h2 class="text-4xl font-black uppercase italic mb-6 text-white text-center">Sobre a Felipe Motos</h2>
+            <p class="text-xl text-gray-400 font-light italic leading-relaxed">Referência em São josé para quem busca qualidade, transparência e as melhores máquinas do mercado.</p>
+        </div>
+    </section>
+
+    <section id="contato" class="py-24 bg-black border-t border-gray-900">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-20">
+            <div>
+                <h2 class="text-5xl font-black uppercase italic mb-12 text-white">Contato</h2>
+                <div class="space-y-10 text-white">
+                    <div class="flex items-center space-x-6">
+                        <div class="bg-[#111] p-5 rounded-2xl text-vermelho-ws text-3xl"><i class="fa-solid fa-location-dot"></i></div>
+                        <div><p class="font-black uppercase">Localização</p><p class="text-gray-500 italic">São jose- SC</p></div>
+                    </div>
+                    <div class="flex items-center space-x-6">
+                        <div class="bg-[#111] p-5 rounded-2xl text-vermelho-ws text-3xl"><i class="fa-solid fa-phone"></i></div>
+                        <div><p class="font-black uppercase">WhatsApp</p><p class="text-gray-500 italic">(48) 999083126</p></div>
+                    </div>
+                </div>
+            </div>
+            <form class="bg-[#0a0a0a] p-12 rounded-[2.5rem] shadow-2xl space-y-5 border border-gray-900 text-white">
+                <input type="text" placeholder="Seu Nome" class="w-full p-5 bg-[#111] rounded-2xl border-2 border-transparent focus:border-vermelho-ws outline-none transition">
+                <textarea placeholder="Qual sua dúvida?" rows="4" class="w-full p-5 bg-[#111] rounded-2xl border-2 border-transparent focus:border-vermelho-ws outline-none transition"></textarea>
+                <button class="w-full bg-preto-ws font-black py-5 rounded-2xl uppercase hover:bg-vermelho-ws transition shadow-xl">Enviar Mensagem</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-black text-white py-16 border-t border-gray-900 text-center">
+        <p class="text-gray-600 text-sm font-bold uppercase tracking-widest">&copy; 2026 Felipe Motos. Desenvolvido por Daniel.</p>
+    </footer>
+
+    <div id="motoModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4 bg-black/95 backdrop-blur-sm">
+        <div class="bg-[#111] w-full max-w-5xl rounded-[2.5rem] overflow-hidden border border-gray-800 flex flex-col md:flex-row relative">
+            <button onclick="closeModal()" class="absolute top-6 right-6 z-10 text-white text-3xl hover:text-vermelho-ws transition">&times;</button>
+            <div class="md:w-3/5 bg-black">
+                <img id="modalImgPrincipal" src="" class="w-full h-[450px] object-cover">
+            </div>
+            <div class="md:w-2/5 p-10 flex flex-col justify-between text-white">
+                <div>
+                    <h2 id="modalNome" class="text-4xl font-black uppercase italic"></h2>
+                    <div class="flex gap-4 mt-4">
+                        <span id="modalAno" class="bg-gray-800 px-3 py-1 rounded text-xs font-bold uppercase"></span>
+                        <span id="modalKm" class="bg-gray-800 px-3 py-1 rounded text-xs font-bold uppercase"></span>
+                    </div>
+                    <p id="modalDesc" class="mt-8 text-gray-400 leading-relaxed"></p>
+                </div>
+                <div class="mt-10 pt-6 border-t border-gray-800">
+                    <p class="text-sm text-gray-500 uppercase font-bold">Valor Especial</p>
+                    <span id="modalPreco" class="text-4xl font-black text-[#ED1C24] italic"></span>
+                    <a id="modalWaLink" href="#" class="block mt-4 bg-green-500 text-center py-4 rounded-xl font-bold uppercase hover:bg-green-600 transition shadow-lg">Negociar via WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var swiper = new Swiper(".clientSwiper", {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            loop: true,
+            autoplay: { delay: 4000, disableOnInteraction: false },
+            pagination: { el: ".swiper-pagination", clickable: true },
+            breakpoints: {
+                640: { slidesPerView: 2 },
+                1024: { slidesPerView: 3 },
+            },
+        });
+
+        function filterSelection(c) {
+            var x, i;
+            x = document.getElementsByClassName("moto-card");
+            for (i = 0; i < x.length; i++) {
+                x[i].style.display = "none";
+                if (c == "all" || x[i].className.indexOf(c) > -1) x[i].style.display = "block";
+            }
+            let btns = document.getElementsByClassName("filter-btn");
+            for (let btn of btns) {
+                btn.classList.remove("bg-preto-ws", "text-white");
+                btn.classList.add("bg-[#1a1a1a]", "text-gray-300");
+            }
+            event.currentTarget.classList.add("bg-preto-ws", "text-white");
+        }
+
+        function openModal(nome, ano, km, preco, img, desc) {
+            document.getElementById('modalNome').innerText = nome;
+            document.getElementById('modalAno').innerText = ano || '2024';
+            document.getElementById('modalKm').innerText = km || '0 KM';
+            document.getElementById('modalPreco').innerText = preco;
+            document.getElementById('modalImgPrincipal').src = img;
+            document.getElementById('modalDesc').innerText = desc;
+            document.getElementById('modalWaLink').href = "https://wa.me/554891592952?text=Olá, vi a " + nome + " no site e gostaria de saber mais!";
+            document.getElementById('motoModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('motoModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+</body>
+</html>
